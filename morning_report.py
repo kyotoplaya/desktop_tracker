@@ -1,4 +1,5 @@
 from weather import Weather
+from graph_worker import GraphWorker
 import json
 from datetime import date, timedelta
 import os
@@ -25,7 +26,6 @@ def format_time(time):
 
 
 def print_time_data():
-    date_to_print = date.today() - timedelta(days=1)
 
     try:
         with open(DATA_PATH, "r", encoding="utf-8") as f:
@@ -48,6 +48,11 @@ def print_all_data():
     weather.print_weather()
 
     print_time_data()
+
+    g = GraphWorker()
+    g.load_apps()
+    g.draw_plots()
+
 
     input("\n\nНажмите любую клавишу...")
 
